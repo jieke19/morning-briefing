@@ -1,0 +1,81 @@
+{
+  "generated_at": "2026-12-03T18:53:05+09:00",
+  "market_date": "2026-12-02",
+  "market_label": "12월 2일(수) 뉴욕장 마감",
+  "summary": "지수별로 엇갈렸습니다",
+  "indexes": [
+    {
+      "symbol": "^GSPC",
+      "name": "S&P 500",
+      "short": "S&P500",
+      "close": 7401.26,
+      "prev": 7404.2,
+      "change": -2.94,
+      "pct": -0.04,
+      "date": "2026-12-02"
+    },
+    {
+      "symbol": "^IXIC",
+      "name": "나스닥",
+      "short": "나스닥",
+      "close": 24689.01,
+      "prev": 24800.05,
+      "change": -111.04,
+      "pct": -0.45,
+      "date": "2026-12-02"
+    },
+    {
+      "symbol": "^DJI",
+      "name": "다우존스",
+      "short": "다우",
+      "close": 51257.32,
+      "prev": 50935.33,
+      "change": 321.99,
+      "pct": 0.63,
+      "date": "2026-12-02"
+    }
+  ],
+  "news": [
+    {
+      "title": "[뉴욕증시] 반도체 차익실현에 다우지수만 상승…엔비디아, 3% 하락",
+      "source": "파이낸셜뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5hd0RWYlMxMlA3WElYSmlZNS1QWXJieC12bDhvWERSTEQ4VjR4SmNPUG5wc0dqUVNhMTg5ck5vbjF0YW0tWnVpbTJoTkpCc1JIb0VJOHBJTGNWQQ?oc=5",
+      "published": "2026-12-02T21:34:46+00:00"
+    },
+    {
+      "title": "[속보] 뉴욕증시 혼조…다우 상승에도 엔비디아 부진에 나스닥 0.45%↓",
+      "source": "뉴스1",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9XYVRHRU94X1VqTDE4dVExVVBhaG04Mld0bko0akpNSWVnQlFzMzVabXgwaDkwY1d5TkZjU19TZ3poSUVJekNJX3V0OGYzSUYtaUpncVJxc0s5ZTJYbEhmSXdhQlFOdUk?oc=5",
+      "published": "2026-12-02T21:01:38+00:00"
+    },
+    {
+      "title": "국채금리 5%·유가 상승에도 뉴욕증시 괜찮네…\"성장 기대\"",
+      "source": "머니투데이",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE0yVVhKb1ZnaU11VjRqaEgxXzl0OEpuaXdJc0lHLWJUSjh3LXV6YUtzOG1hd2ZHVmMzNUFSTVNGY2pqM1MxNEhIWlU4MFRfLTd3MGszajBjMi1vMVc5dkhPNWVoNnppSTcy0gFuQVVfeXFMT3ZwYmlQQkJVLTZ0Z192RXo0VUUwQ2s2TWxGWlBPbUF1WlVOUXd2MzVyclRPYVA0RER3TExLWmR4Mm5rQS1EOXdJOTBkRDdBU3FUZVVfT1RUbUxUZW9pN2w0bDA4WmlFbWI3MWZrLVE?oc=5",
+      "published": "2026-12-03T01:41:56+00:00"
+    }
+  ],
+  "videos": [
+    {
+      "id": "wKDsZFm79Rw",
+      "title": "[26.12.3 오전 방송 전체보기] AI·반도체 숨고르기 속 뉴욕증시 업종 순환매...헬스케어·에너지 강세",
+      "channel": "삼프로TV",
+      "url": "https://www.youtube.com/watch?v=wKDsZFm79Rw",
+      "thumb": "https://i.ytimg.com/vi/wKDsZFm79Rw/mqdefault.jpg",
+      "published": "2026-12-03T03:14:30+00:00"
+    },
+    {
+      "id": "axIx-DKEFoc",
+      "title": "Dollar Gains Need Hawkish Fed Validation: Market Analysis",
+      "channel": "Bloomberg Television",
+      "url": "https://www.youtube.com/watch?v=axIx-DKEFoc",
+      "thumb": "https://i.ytimg.com/vi/axIx-DKEFoc/mqdefault.jpg",
+      "published": "2026-12-03T08:49:37+00:00"
+    }
+  ],
+  "sources": {
+    "indexes": "ok: Yahoo Finance chart API",
+    "news": "ok: Google News RSS",
+    "videos": "ok: YouTube channel RSS"
+  }
+}

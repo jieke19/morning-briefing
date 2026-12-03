@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#070a14">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>아침 브리핑</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  :root{
+    --bg:#070a14; --panel:rgba(18,25,43,.82); --panel2:rgba(12,18,33,.9);
+    --line:rgba(90,116,168,.22); --txt:#eef3ff; --dim:#93a1c0; --dim2:#6b789a;
+    --up:#ff5566; --down:#4b93ff; --accent:#ffc857; --ok:#38d39f;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{height:100%; margin:0; overflow:hidden}
+  body{
+    background:
+      radial-gradient(1100px 700px at 78% -12%, #16253f 0%, rgba(7,10,20,0) 62%),
+      radial-gradient(900px 600px at 0% 110%, #142033 0%, rgba(7,10,20,0) 60%),
+      var(--bg);
+    color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    user-select:none;
+  }
+  #app{
+    height:100dvh; display:grid; grid-template-columns:minmax(340px,40%) 1fr;
+    gap:clamp(12px,1.6vw,28px); padding:clamp(14px,2.2vh,30px) clamp(14px,1.8vw,30px);
+  }
+  /* ---------------- left: clock ---------------- */
+  .left{display:flex; flex-direction:column; min-height:0}
+  .clock{font-variant-numeric:tabular-nums; font-weight:200; letter-spacing:-.02em;
+    font-size:clamp(76px,11.4vw,178px); line-height:.92; display:flex; align-items:baseline; gap:.02em}
+  .clock .sec{font-size:.3em; color:var(--dim2); font-weight:300; letter-spacing:0}
+  .date{font-size:clamp(19px,1.9vw,30px); color:var(--dim); margin-top:clamp(6px,1vh,14px); font-weight:500}
+  .date b{color:var(--txt); font-weight:700}
+  .count{margin-top:6px; font-size:clamp(14px,1.15vw,19px); color:var(--dim2)}
+  .count b{color:var(--accent); font-weight:600; font-variant-numeric:tabular-nums}
+
+  .actions{margin-top:auto; display:grid; gap:clamp(8px,1vh,14px)}
+  .btn{
+    display:flex; align-items:center; justify-content:center; gap:.5em;
+    min-height:clamp(58px,8.4vh,86px); border-radius:18px; border:1px solid var(--line);
+    background:linear-gradient(180deg, rgba(34,46,74,.9), rgba(19,26,44,.9));
+    color:var(--txt); font-size:clamp(17px,1.5vw,24px); font-weight:700; font-family:inherit;
+    cursor:pointer; transition:transform .08s ease, filter .15s ease; width:100%;
+  }
+  .btn:active{transform:scale(.985); filter:brightness(1.15)}
+  .btn.primary{
+    background:linear-gradient(180deg,#ffd479,#f5a623); color:#20160a; border-color:#ffdc8f;
+    box-shadow:0 10px 30px rgba(245,166,35,.22);
+    font-size:clamp(20px,1.9vw,30px); min-height:clamp(70px,11vh,104px);
+  }
+  .btn.primary.speaking{background:linear-gradient(180deg,#8fe3c4,#38d39f); color:#04150f; border-color:#a8f0d6}
+  .btn.ghost{background:rgba(20,28,47,.6); font-weight:600; color:var(--dim); font-size:clamp(15px,1.25vw,19px)}
+  .row{display:grid; grid-template-columns:1fr 1fr; gap:clamp(8px,1vh,14px)}
+  .row3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:clamp(8px,1vh,14px)}
+
+  .status{margin-top:clamp(8px,1.2vh,16px); font-size:clamp(12px,1vw,15px); color:var(--dim2); line-height:1.5;
+    display:flex; flex-wrap:wrap; gap:4px 14px; align-items:center}
+  .dot{width:9px;height:9px;border-radius:50%;display:inline-block;background:#5b6580;margin-right:6px}
+  .dot.on{background:var(--ok); box-shadow:0 0 12px rgba(56,211,159,.7)}
+  .dot.warn{background:var(--accent)}
+
+  /* ---------------- right: content ---------------- */
+  .right{min-height:0; overflow-y:auto; overscroll-behavior:contain; padding-right:4px;
+    display:flex; flex-direction:column; gap:clamp(10px,1.4vh,20px); scrollbar-width:none}
+  .right::-webkit-scrollbar{display:none}
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:22px;
+    padding:clamp(12px,1.5vh,22px) clamp(14px,1.4vw,24px); backdrop-filter:blur(6px)}
+  .sec-title{display:flex; align-items:baseline; gap:10px; font-size:clamp(14px,1.15vw,18px);
+    color:var(--dim); font-weight:700; letter-spacing:.04em; margin-bottom:clamp(8px,1vh,14px)}
+  .sec-title .meta{font-weight:500; color:var(--dim2); font-size:.86em; letter-spacing:0}
+
+  .idx-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(8px,1vw,16px)}
+  .idx{background:var(--panel2); border:1px solid var(--line); border-radius:16px;
+    padding:clamp(10px,1.3vh,18px) clamp(10px,1vw,18px); transition:border-color .3s, box-shadow .3s}
+  .idx.live{border-color:rgba(255,200,87,.7); box-shadow:0 0 0 2px rgba(255,200,87,.18)}
+  .idx .nm{display:flex; justify-content:space-between; align-items:center; gap:6px;
+    font-size:clamp(13px,1.05vw,17px); color:var(--dim); font-weight:600}
+  .idx .val{font-size:clamp(26px,2.7vw,44px); font-weight:700; letter-spacing:-.01em;
+    margin-top:6px; font-variant-numeric:tabular-nums}
+  .idx .chg{font-size:clamp(14px,1.25vw,21px); font-weight:700; margin-top:2px; font-variant-numeric:tabular-nums}
+  .up{color:var(--up)} .down{color:var(--down)} .flat{color:var(--dim)}
+  .summary{margin-top:clamp(8px,1vh,14px); font-size:clamp(14px,1.15vw,19px); color:var(--dim)}
+  .summary b{color:var(--txt)}
+
+  .news{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:clamp(6px,.9vh,12px)}
+  .news li{display:flex; gap:12px; align-items:flex-start; line-height:1.35; padding:6px 0; border-top:1px solid rgba(90,116,168,.12)}
+  .news li:first-child{border-top:0}
+  .news .num{flex:0 0 auto; width:26px; height:26px; border-radius:8px; background:rgba(90,116,168,.18);
+    color:var(--dim); font-size:13px; font-weight:800; display:grid; place-items:center; margin-top:2px}
+  .news a{color:var(--txt); text-decoration:none; font-size:clamp(15px,1.28vw,21px); font-weight:600}
+  .news .src{display:block; color:var(--dim2); font-size:clamp(11px,.92vw,14px); margin-top:3px; font-weight:500}
+  .news li.live .num{background:rgba(255,200,87,.9); color:#20160a}
+
+  .vids{display:grid; grid-template-columns:1fr 1fr; gap:clamp(8px,1vw,16px)}
+  .vid{display:flex; flex-direction:column; gap:8px; text-decoration:none; color:var(--txt);
+    background:var(--panel2); border:1px solid var(--line); border-radius:16px; padding:10px; transition:border-color .3s, box-shadow .3s}
+  .vid.live{border-color:rgba(255,200,87,.7); box-shadow:0 0 0 2px rgba(255,200,87,.18)}
+  .vid .thumb{position:relative; width:100%; aspect-ratio:16/9; border-radius:10px; overflow:hidden; background:#0b0f1a}
+  .vid .thumb img{width:100%; height:100%; object-fit:cover; display:block}
+  .vid .play{position:absolute; inset:0; display:grid; place-items:center; font-size:34px; color:#fff;
+    text-shadow:0 2px 12px rgba(0,0,0,.7); opacity:.92}
+  .vid .t{font-size:clamp(13px,1.05vw,17px); font-weight:600; line-height:1.32;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+  .vid .ch{font-size:clamp(11px,.85vw,13px); color:var(--dim2); font-weight:600}
+
+  .empty{color:var(--dim2); font-size:14px; padding:6px 0}
+
+  /* ---------------- overlay / settings ---------------- */
+  .overlay{position:fixed; inset:0; background:rgba(5,8,16,.86); backdrop-filter:blur(8px);
+    display:grid; place-items:center; z-index:50; padding:24px; text-align:center}
+  .overlay.hidden{display:none}
+  .overlay h2{font-size:clamp(24px,3vw,44px); margin:0 0 10px; font-weight:800}
+  .overlay p{color:var(--dim); font-size:clamp(15px,1.4vw,22px); margin:0 0 26px; line-height:1.5}
+  .bigtap{font-size:clamp(26px,2.8vw,46px); min-height:120px; min-width:min(560px,90vw);
+    border-radius:26px; border:0; background:linear-gradient(180deg,#ffd479,#f5a623); color:#20160a;
+    font-weight:900; font-family:inherit; cursor:pointer}
+  .bigtap:active{filter:brightness(1.08)}
+
+  .panel{position:fixed; right:0; top:0; bottom:0; width:min(520px,94vw); background:#0c1220;
+    border-left:1px solid var(--line); z-index:60; padding:22px; overflow-y:auto;
+    transform:translateX(100%); transition:transform .22s ease; display:flex; flex-direction:column; gap:16px}
+  .panel.open{transform:none}
+  .panel h3{margin:0; font-size:22px}
+  .field{display:flex; flex-direction:column; gap:7px}
+  .field label{font-size:14px; color:var(--dim); font-weight:600}
+  .field input[type=time], .field input[type=text], .field select{
+    background:#131c30; border:1px solid var(--line); border-radius:12px; color:var(--txt);
+    font-size:18px; padding:14px; font-family:inherit; width:100%}
+  .field input[type=range]{width:100%; height:38px}
+  .hint{font-size:12.5px; color:var(--dim2); line-height:1.55}
+  .panel .close{margin-top:auto}
+  .switch{display:flex; align-items:center; justify-content:space-between; gap:12px;
+    font-size:16px; color:var(--txt); font-weight:600}
+  .switch input{width:26px; height:26px; accent-color:#f5a623}
+
+  @media (orientation:portrait), (max-width:820px){
+    #app{grid-template-columns:1fr; grid-template-rows:auto 1fr}
+    .clock{font-size:clamp(68px,18vw,140px)}
+    .actions{margin-top:14px}
+    .vids{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="left">
+    <div>
+      <div class="clock"><span id="hhmm">--:--</span><span class="sec" id="ss">00</span></div>
+      <div class="date" id="dateLine">날짜</div>
+      <div class="count" id="countLine">다음 브리핑 --:--</div>
+    </div>
+
+    <div class="actions">
+      <button class="btn primary" id="playBtn">▶︎ 지금 읽어 주기</button>
+      <div class="row">
+        <button class="btn ghost" id="againBtn">↻ 다시 듣기</button>
+        <button class="btn ghost" id="stopBtn">■ 멈추기</button>
+      </div>
+      <div class="row3">
+        <button class="btn ghost" id="refreshBtn">⟳ 새로고침</button>
+        <button class="btn ghost" id="fsBtn">⛶ 전체화면</button>
+        <button class="btn ghost" id="settingsBtn">⚙ 설정</button>
+      </div>
+    </div>
+
+    <div class="status">
+      <span id="unlockState"><span class="dot"></span>소리 잠금 확인 중</span>
+      <span id="wakeState"><span class="dot"></span>화면 유지</span>
+      <span id="dataState"></span>
+    </div>
+  </div>
+
+  <div class="right" id="right">
+    <div class="card">
+      <div class="sec-title">밤사이 미국장 <span class="meta" id="marketLabel"></span></div>
+      <div class="idx-grid" id="idxGrid"></div>
+      <div class="summary" id="summary"></div>
+    </div>
+
+    <div class="card">
+      <div class="sec-title">주요 뉴스 <span class="meta" id="newsMeta"></span></div>
+      <ul class="news" id="newsList"></ul>
+    </div>
+
+    <div class="card">
+      <div class="sec-title">관련 영상 <span class="meta">눌러서 유튜브로</span></div>
+      <div class="vids" id="vidGrid"></div>
+    </div>
+  </div>
+</div>
+
+<div class="overlay hidden" id="overlay">
+  <div>
+    <h2 id="ovTitle">좋은 아침입니다</h2>
+    <p id="ovText">브라우저가 소리를 막았어요.<br>아래 버튼을 한 번 누르면 브리핑을 읽어 드리고,<br>내일부터는 자동으로 읽어 드립니다.</p>
+    <button class="bigtap" id="ovBtn">눌러서 듣기</button>
+  </div>
+</div>
+
+<div class="panel" id="panel">
+  <h3>설정</h3>
+  <div class="field">
+    <label for="setTime"> 알람 시각 (매일)</label>
+    <input type="time" id="setTime" step="60">
+  </div>
+  <div class="field">
+    <label for="setName"> 부르는 호칭</label>
+    <input type="text" id="setName" maxlength="12" placeholder="예: 재익 님">
+    <div class="hint">비워 두면 이름 없이 인사합니다.</div>
+  </div>
+  <div class="field">
+    <label for="setVol">볼륨 <span id="volLabel"></span></label>
+    <input type="range" id="setVol" min="0" max="1" step="0.05">
+  </div>
+  <div class="field">
+    <label for="setRate">읽는 속도 <span id="rateLabel"></span></label>
+    <input type="range" id="setRate" min="0.7" max="1.25" step="0.05">
+  </div>
+  <div class="field">
+    <label for="setVoice">목소리</label>
+    <select id="setVoice"></select>
+    <div class="hint" id="voiceHint">한국어 목소리가 안 보이면 태블릿 설정 → 언어 → 텍스트 음성 변환에서 한국어를 설치하세요.</div>
+  </div>
+  <div class="switch">
+    <span>화면 항상 켜 두기</span>
+    <input type="checkbox" id="setWake">
+  </div>
+  <div class="switch">
+    <span>아침 인사말부터 읽기</span>
+    <input type="checkbox" id="setGreet">
+  </div>
+  <button class="btn ghost" id="testBtn">테스트로 한 번 읽어 보기</button>
+  <button class="btn ghost close" id="panelClose">닫기</button>
+</div>
+
+<script>
+"use strict";
+/* ------------------------------------------------------------------ 설정 */
+const LS_SET = "mb_settings_v1";
+const LS_PLAYED = "mb_played_v1";
+const DEFAULTS = {
+  time: "07:00",
+  name: "재익 님",
+  volume: 1,
+  rate: 0.95,
+  voice: "",
+  wake: true,
+  greet: true
+};
+let S = Object.assign({}, DEFAULTS, readJSON(LS_SET) || {});
+
+function readJSON(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } }
+function writeJSON(k,v){ try { localStorage.setItem(k,String(JSON.stringify(v))); } catch(e){} }
+function saveSettings(){ writeJSON(LS_SET, S); }
+
+/* ------------------------------------------------------------------ 상태 */
+const $ = (id) => document.getElementById(id);
+let DATA = null;
+let dataAgeHours = null;
+let unlockedThisPage = false;
+let speaking = false;
+let stopFlag = false;
+let queue = [];
+let currentSentence = 0;
+let totalSentences = 0;
+let lastAutoTry = 0;
+
+/* ------------------------------------------------------------------ 시계 */
+const WD = ["일","월","화","수","목","금","토"];
+function pad(n){ return String(n).padStart(2,"0"); }
+function ymd(d){ return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
+
+function tickClock(){
+  const now = new Date();
+  $("hhmm").textContent = pad(now.getHours())+":"+pad(now.getMinutes());
+  $("ss").textContent = pad(now.getSeconds());
+  $("dateLine").innerHTML = `${now.getMonth()+1}월 ${now.getDate()}일 <b>${WD[now.getDay()]}요일</b>`;
+  $("countLine").innerHTML = countdownText(now);
+  checkAlarm(now);
+}
+
+function alarmDate(now){
+  const [h,m] = (S.time || "07:00").split(":").map(Number);
+  const t = new Date(now); t.setHours(h||0, m||0, 0, 0); return t;
+}
+function countdownText(now){
+  let t = alarmDate(now);
+  if (t <= now) t = new Date(t.getTime() + 86400000);
+  const d = t - now;
+  const h = Math.floor(d/3600000), m = Math.floor(d%3600000/60000);
+  const playedToday = readJSON(LS_PLAYED) === ymd(now);
+  const tag = playedToday ? "오늘 브리핑 완료 · " : "";
+  return `${tag}다음 브리핑 <b>${pad(t.getHours())}:${pad(t.getMinutes())}</b> · ${h}시간 ${m}분 후`;
+}
+
+/* ------------------------------------------------------------------ TTS */
+const synth = window.speechSynthesis;
+let voices = [];
+let koVoice = null;
+
+function loadVoices(){
+  try { voices = synth ? synth.getVoices() : []; } catch(e){ voices = []; }
+  const ko = voices.filter(v => /^ko/i.test(v.lang) || /korean|한국/i.test(v.name));
+  // 저장된 목소리 → 기본 한국어 → 없으면 null
+  koVoice = ko.find(v => v.name === S.voice) || ko.find(v => /google/i.test(v.name)) || ko[0] || null;
+  const sel = $("setVoice");
+  if (sel){
+    sel.innerHTML = "";
+    if (!ko.length){
+      const o = document.createElement("option"); o.value=""; o.textContent="한국어 목소리 없음"; sel.appendChild(o);
+    } else {
+      ko.forEach(v => {
+        const o = document.createElement("option");
+        o.value = v.name; o.textContent = v.name + " · " + v.lang;
+        if (koVoice && v.name === koVoice.name) o.selected = true;
+        sel.appendChild(o);
+      });
+    }
+  }
+}
+if (synth){
+  loadVoices();
+  synth.onvoiceschanged = loadVoices;
+  setTimeout(loadVoices, 600);
+  setTimeout(loadVoices, 2000);
+}
+
+/* 브라우저 자동재생 정책: 첫 터치 한 번으로 소리를 열어 둔다. */
+let audioCtx = null;
+function unlockAudio(){
+  if (!unlockedThisPage){
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC){ audioCtx = audioCtx || new AC(); if (audioCtx.state === "suspended") audioCtx.resume(); }
+    } catch(e){}
+    try {
+      if (audioCtx){
+        const b = audioCtx.createBuffer(1,1,22050);
+        const src = audioCtx.createBufferSource();
+        src.buffer = b; src.connect(audioCtx.destination); src.start(0);
+      }
+    } catch(e){}
+    // 무음 발화로 speechSynthesis 잠금 해제
+    try {
+      const u = new SpeechSynthesisUtterance(" ");
+      u.volume = 0; u.lang = "ko-KR";
+      if (koVoice) u.voice = koVoice;
+      synth.speak(u);
+    } catch(e){}
+    unlockedThisPage = true;
+    paintStatus();
+  }
+}
+["pointerdown","touchstart","keydown"].forEach(ev =>
+  document.addEventListener(ev, unlockAudio, {passive:true})
+);
+$("ovBtn").addEventListener("click", () => {
+  unlockAudio();
+  hideOverlay();
+  setTimeout(() => startBriefing("tap"), 220);
+});
+function showOverlay(){
+  $("overlay").classList.remove("hidden");
+}
+function hideOverlay(){ $("overlay").classList.add("hidden"); }
+
+/* 문장 단위로 끊어 읽는다(Chrome은 긴 문장에서 끊기는 버그가 있음) */
+function speakSentence(text, isFirst){
+  return new Promise((resolve) => {
+    if (!synth){ resolve("fail"); return; }
+    const u = new SpeechSynthesisUtterance(text);
+    if (koVoice) u.voice = koVoice;
+    u.lang = (koVoice && koVoice.lang) || "ko-KR";
+    u.rate = Number(S.rate) || 0.95;
+    u.pitch = 1.0;
+    u.volume = Number(S.volume);
+    let started = false, done = false;
+    const finish = (status) => { if (done) return; done = true; clearTimeout(watch); clearTimeout(hardStop); resolve(status); };
+    u.onstart = () => { started = true; unlockedThisPage = true; paintStatus(); };
+    u.onend = () => finish("ok");
+    u.onerror = (e) => finish((e && (e.error === "not-allowed" || e.error === "NotAllowedError")) ? "blocked" : "err");
+    const watch = setTimeout(() => { if (!started) { try { synth.cancel(); } catch(e){} finish("blocked"); } }, 2600);
+    const hardStop = setTimeout(() => finish("timeout"), 8000 + text.length * 220);
+    try { synth.speak(u); } catch(e){ finish("fail"); }
+  });
+}
+
+function stopSpeaking(){
+  stopFlag = true; queue = [];
+  try { synth && synth.cancel(); } catch(e){}
+  speaking = false;
+  updatePlayBtn();
+  clearHighlight();
+}
+
+async function runQueue(){
+  while (queue.length && !stopFlag){
+    const s = queue.shift();
+    currentSentence++;
+    updateProgress();
+    const st = await speakSentence(s, currentSentence === 1);
+    if (st === "blocked"){
+      speaking = false; stopFlag = true; updatePlayBtn();
+      $("ovTitle").textContent = "눌러 주세요";
+      $("ovText").innerHTML = "브라우저가 소리를 막고 있어요.<br>버튼을 한 번 누르면 이어서 읽어 드려요.";
+      showOverlay();
+      return;
+    }
+    await new Promise(r => setTimeout(r, 110));
+  }
+  speaking = false; stopFlag = true;
+  updatePlayBtn(); clearHighlight();
+  if (!queue.length && currentSentence >= totalSentences){
+    writeJSON(LS_PLAYED, ymd(new Date()));
+    $("dataState").textContent = "브리핑 낭독 완료";
+  }
+}
+
+function updatePlayBtn(){
+  const b = $("playBtn");
+  b.classList.toggle("speaking", speaking);
+  b.textContent = speaking ? "■ 읽는 중… (눌러 멈추기)" : "▶︎ 지금 읽어 주기";
+}
+function updateProgress(){
+  $("dataState").textContent = `읽는 중 ${currentSentence}/${totalSentences}`;
+}
+function clearHighlight(){
+  document.querySelectorAll(".idx.live,.news li.live,.vid.live").forEach(el => el.classList.remove("live"));
+}
+
+/* ------------------------------------------------------------------ 대본 */
+function cleanForSpeech(t){
+  return String(t)
+    .replace(/\[[^\]]*\]/g, " ")
+    .replace(/[▶◀▲▼△▽·•|🔴🟢🔵🟡📈📉💰⚡️]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+function fmtNum(n){
+  return Number(n).toLocaleString("en-US", {minimumFractionDigits:2, maximumFractionDigits:2});
+}
+function pctPhrase(pct){
+  const a = Math.abs(pct).toFixed(2);
+  if (Math.abs(pct) < 0.005) return "보합이었습니다";
+  return `${a}퍼센트 ${pct > 0 ? "올랐습니다" : "내렸습니다"}`;
+}
+
+function buildScript(){
+  const out = [];
+  const now = new Date();
+  const hour = now.getHours();
+  const greet = hour < 5 ? "늦은 밤입니다" : hour < 11 ? "좋은 아침입니다" : hour < 18 ? "좋은 오후입니다" : "좋은 저녁입니다";
+  const who = (S.name || "").trim();
+  if (S.greet){
+    out.push(`${greet}${who ? ", " + who : ""}. ${now.getMonth()+1}월 ${now.getDate()}일 ${WD[now.getDay()]}요일입니다.`);
+  }
+  if (!DATA || !DATA.indexes || !DATA.indexes.length){
+    out.push("지금은 시장 데이터를 불러오지 못했습니다. 잠시 후 새로고침을 눌러 주세요.");
+    return out;
+  }
+  const label = DATA.market_label ? cleanForSpeech(DATA.market_label) : "밤사이 뉴욕장";
+  out.push(`${label} 결과입니다.`);
+  DATA.indexes.forEach(i => {
+    const sign = i.pct > 0 ? "올라" : i.pct < 0 ? "내려" : "";
+    out.push(`${i.name}는 ${fmtNum(i.close)} 포인트, ${pctPhrase(i.pct)}.`);
+  });
+  if (DATA.summary) out.push(`${DATA.summary}.`);
+  if (DATA.news && DATA.news.length){
+    out.push("주요 소식입니다.");
+    const ord = ["첫째", "둘째", "셋째", "넷째"];
+    DATA.news.forEach((n, i) => {
+      const t = cleanForSpeech(n.title).replace(/[,.]$/, "");
+      out.push(`${ord[i] || ""}, ${t}.${n.source ? " " + n.source + "입니다." : ""}`);
+    });
+  }
+  if (DATA.videos && DATA.videos.length){
+    out.push("관련 영상도 올라와 있습니다.");
+    const v = DATA.videos[0];
+    const t = cleanForSpeech(v.title);
+    const short = t.length > 42 ? t.slice(0, 42) + "…" : t;
+    out.push(`${v.channel}의 ${short} 영상입니다. 화면에서 눌러서 보실 수 있습니다.`);
+  }
+  out.push("오늘도 좋은 하루 보내세요.");
+  return out;
+}
+
+async function startBriefing(reason){
+  if (!synth){ showOverlay(); return; }
+  stopSpeaking();
+  stopFlag = false;
+  queue = buildScript();
+  totalSentences = queue.length; currentSentence = 0;
+  speaking = true;
+  updatePlayBtn();
+  lastAutoTry = Date.now();
+  highlightFirst();
+  await runQueue();
+  if (!speaking && !stopFlag) hideOverlay();
+  hideOverlay();
+}
+
+function highlightFirst(){
+  clearHighlight();
+  const first = document.querySelector(".idx"); if (first) first.classList.add("live");
+}
+
+/* ------------------------------------------------------------------ 알람 */
+function checkAlarm(now){
+  if (speaking) return;
+  const t = alarmDate(now);
+  const diff = now - t;                       // 0 이상이면 지난 것
+  const played = readJSON(LS_PLAYED) === ymd(now);
+  if (diff >= 0 && diff < 90*60*1000 && !played){
+    if (Date.now() - lastAutoTry < 5*60*1000) return;
+    lastAutoTry = Date.now();
+    if (!unlockedThisPage){
+      $("ovTitle").textContent = "좋은 아침입니다";
+      $("ovText").innerHTML = "브리핑 시간이에요.<br>버튼을 한 번 누르면 읽어 드리고,<br>내일부터는 자동으로 읽어 드립니다.";
+      showOverlay();
+      return;
+    }
+    startBriefing("auto");
+  }
+}
+
+/* ------------------------------------------------------------------ 화면 유지 */
+let wakeLock = null;
+async function keepAwake(){
+  if (!S.wake || !("wakeLock" in navigator)) { paintStatus(); return; }
+  try {
+    wakeLock = await navigator.wakeLock.request("screen");
+    wakeLock.addEventListener("release", () => { wakeLock = null; paintStatus(); });
+  } catch(e){ wakeLock = null; }
+  paintStatus();
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible"){ keepAwake(); tickClock(); }
+});
+async function goFullscreen(){
+  try {
+    if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
+  } catch(e){}
+}
+
+/* ------------------------------------------------------------------ 데이터 */
+function fmtTime(iso){
+  try {
+    const d = new Date(iso);
+    return `${d.getMonth()+1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  } catch(e){ return ""; }
+}
+function render(){
+  if (!DATA) return;
+  $("marketLabel").textContent = DATA.market_label ? "· " + DATA.market_label : "";
+  const g = $("idxGrid"); g.innerHTML = "";
+  (DATA.indexes||[]).forEach(i => {
+    const cls = i.pct > 0 ? "up" : i.pct < 0 ? "down" : "flat";
+    const arrow = i.pct > 0 ? "▲" : i.pct < 0 ? "▼" : "–";
+    const div = document.createElement("div");
+    div.className = "idx";
+    div.innerHTML = `<div class="nm"><span>${i.short || i.name}</span><span class="${cls}">${arrow}</span></div>
+      <div class="val">${fmtNum(i.close)}</div>
+      <div class="chg ${cls}">${i.pct > 0 ? "+" : ""}${i.pct.toFixed(2)}% <span style="opacity:.7;font-weight:600">(${i.change > 0 ? "+" : ""}${fmtNum(i.change)})</span></div>`;
+    g.appendChild(div);
+  });
+  $("summary").innerHTML = DATA.summary ? `<b>${DATA.summary}</b>` : "";
+
+  const nl = $("newsList"); nl.innerHTML = "";
+  if (!DATA.news || !DATA.news.length){
+    nl.innerHTML = `<div class="empty">뉴스를 불러오지 못했습니다.</div>`;
+  } else {
+    DATA.news.forEach((n, idx) => {
+      const li = document.createElement("li");
+      li.innerHTML = `<span class="num">${idx+1}</span><div>
+        <a href="${n.url}" target="_blank" rel="noopener">${n.title}</a>
+        <span class="src">${n.source || ""}${n.published ? " · " + fmtTime(n.published) : ""}</span></div>`;
+      nl.appendChild(li);
+    });
+  }
+  $("newsMeta").textContent = DATA.news && DATA.news.length ? "" : "";
+
+  const vg = $("vidGrid"); vg.innerHTML = "";
+  if (!DATA.videos || !DATA.videos.length){
+    vg.innerHTML = `<div class="empty">추천할 영상을 찾지 못했습니다.</div>`;
+  } else {
+    DATA.videos.forEach(v => {
+      const a = document.createElement("a");
+      a.className = "vid"; a.href = v.url; a.target = "_blank"; a.rel = "noopener";
+      a.innerHTML = `<div class="thumb"><img src="${v.thumb}" alt="" loading="lazy"><div class="play">▶</div></div>
+        <div class="t">${v.title}</div><div class="ch">${v.channel}</div>`;
+      vg.appendChild(a);
+    });
+  }
+
+  if (DATA.generated_at){
+    const ageH = (Date.now() - new Date(DATA.generated_at).getTime()) / 3600000;
+    dataAgeHours = ageH;
+    $("dataState").textContent = `데이터 ${fmtTime(DATA.generated_at)} 갱신` + (ageH > 26 ? " (오래됨)" : "");
+  }
+}
+
+async function loadData(){
+  try {
+    const r = await fetch("data.json?t=" + Date.now(), {cache:"no-store"});
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    DATA = await r.json();
+    render();
+    return true;
+  } catch(e){
+    // 한 번 더 (캐시 무시 실패 시)
+    try {
+      const r2 = await fetch("data.json", {cache:"reload"});
+      DATA = await r2.json(); render(); return true;
+    } catch(e2){
+      $("dataState").textContent = "데이터를 불러오지 못했어요";
+      return false;
+    }
+  }
+}
+
+/* 실시간 보정: data.json 이 오래됐을 때 CORS 프록시(r.jina.ai)로 지수만 다시 받아 온다 */
+async function livePatch(){
+  if (!DATA) return;
+  const targets = DATA.indexes || [];
+  let patched = 0;
+  for (const idx of targets){
+    try {
+      const src = "https://query1.finance.yahoo.com/v8/finance/chart/" +
+        encodeURIComponent(idx.symbol) + "?range=5d&interval=1d";
+      const r = await fetch("https://r.jina.ai/" + src, {cache:"no-store"});
+      if (!r.ok) continue;
+      const txt = await r.text();
+      const start = txt.indexOf("{");
+      if (start < 0) continue;
+      const j = JSON.parse(txt.slice(start));
+      const res = j.chart.result[0];
+      const closes = res.indicators.quote[0].close.filter(x => x !== null);
+      if (closes.length < 2) continue;
+      const last = closes[closes.length-1], prev = closes[closes.length-2];
+      idx.close = Math.round(last*100)/100;
+      idx.prev = Math.round(prev*100)/100;
+      idx.change = Math.round((last-prev)*100)/100;
+      idx.pct = Math.round((last-prev)/prev*10000)/100;
+      patched++;
+    } catch(e){ /* 한 종목 실패는 무시 */ }
+  }
+  if (patched){
+    render();
+    $("dataState").textContent = "실시간 보정 " + fmtTime(new Date().toISOString());
+  }
+}
+
+/* ------------------------------------------------------------------ 상태 표시 */
+function paintStatus(){
+  const u = $("unlockState");
+  const ready = unlockedThisPage;
+  u.innerHTML = `<span class="dot ${ready ? "on" : "warn"}"></span>` +
+    (ready ? "자동 낭독 준비됨" : "화면을 한 번 눌러 주세요");
+  const w = $("wakeState");
+  w.innerHTML = `<span class="dot ${wakeLock ? "on" : ""}"></span>` +
+    (wakeLock ? "화면 켜짐 유지" : (S.wake ? "화면 유지 대기" : "화면 유지 꺼짐"));
+}
+
+/* ------------------------------------------------------------------ 이벤트 */
+$("playBtn").addEventListener("click", () => {
+  unlockAudio();
+  if (speaking){ stopSpeaking(); }
+  else { hideOverlay(); startBriefing("button"); }
+});
+$("againBtn").addEventListener("click", () => { unlockAudio(); hideOverlay(); startBriefing("again"); });
+$("stopBtn").addEventListener("click", () => { stopSpeaking(); });
+$("refreshBtn").addEventListener("click", async () => {
+  $("dataState").textContent = "새로고침 중…";
+  await loadData();
+  if (!dataAgeHours || dataAgeHours > 14) await livePatch();
+  paintStatus();
+});
+$("fsBtn").addEventListener("click", goFullscreen);
+$("settingsBtn").addEventListener("click", () => openPanel());
+$("panelClose").addEventListener("click", () => $("panel").classList.remove("open"));
+
+function openPanel(){
+  $("setTime").value = S.time;
+  $("setName").value = S.name;
+  $("setVol").value = S.volume;
+  $("setRate").value = S.rate;
+  $("setWake").checked = !!S.wake;
+  $("setGreet").checked = !!S.greet;
+  $("volLabel").textContent = Math.round(S.volume*100) + "%";
+  $("rateLabel").textContent = S.rate.toFixed(2) + "x";
+  loadVoices();
+  $("panel").classList.add("open");
+}
+function commitSettings(){
+  S.time = $("setTime").value || "07:00";
+  S.name = $("setName").value;
+  S.volume = Number($("setVol").value);
+  S.rate = Number($("setRate").value);
+  S.voice = $("setVoice").value || "";
+  S.wake = $("setWake").checked;
+  S.greet = $("setGreet").checked;
+  saveSettings(); loadVoices();
+  $("volLabel").textContent = Math.round(S.volume*100) + "%";
+  $("rateLabel").textContent = S.rate.toFixed(2) + "x";
+  tickClock(); keepAwake();
+}
+["setTime","setName","setVol","setRate","setVoice","setWake","setGreet"].forEach(id => {
+  const el = $(id);
+  el.addEventListener("change", commitSettings);
+  if (el.type === "range") el.addEventListener("input", () => {
+    $("volLabel").textContent = Math.round($("setVol").value*100) + "%";
+    $("rateLabel").textContent = Number($("setRate").value).toFixed(2) + "x";
+  });
+});
+$("testBtn").addEventListener("click", async () => {
+  commitSettings(); unlockAudio(); hideOverlay();
+  await startBriefing("test");
+});
+$("overlay").addEventListener("click", (e) => {
+  if (e.target === $("overlay")){ unlockAudio(); hideOverlay(); }
+});
+
+/* ------------------------------------------------------------------ 시작 */
+(async function init(){
+  tickClock(); setInterval(tickClock, 500);
+  paintStatus();
+  await loadData();
+  keepAwake();
+  paintStatus();
+  // 첫 방문: 소리 잠금 안내를 상태줄로만 보여 준다(방해하지 않음).
+  const params = new URLSearchParams(location.search);
+  if (params.get("debug") === "1"){
+    const d = document.createElement("div");
+    d.className = "card";
+    d.innerHTML = `<div class="sec-title">디버그</div><pre style="white-space:pre-wrap;font-size:12px;color:#93a1c0">${
+      JSON.stringify({generated_at: DATA && DATA.generated_at, sources: DATA && DATA.sources,
+        voices: voices.map(v=>v.name+" ("+v.lang+")"), unlocked: unlockedThisPage}, null, 1)}</pre>`;
+    $("right").appendChild(d);
+  }
+})();
+</script>
+</body>
+</html>
