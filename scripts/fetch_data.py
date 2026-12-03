@@ -85,12 +85,25 @@ def fetch_indexes():
         if len(pairs) < 2:
             raise ValueError(f"{symbol}: 거래일 데이터 부족")
         (t_last, c_last), (_, c_prev) = pairs[-1], pairs[-2]
-        change = c_last - c_prev
-        pct = change / c_prev * 100
         meta = res["meta"]
         offset = meta.get("gmtoffset", -5 * 3600)
-        d = datetime.fromtimestamp(t_last, timezone(timedelta(seconds=offset)))
-        meta_date = d
+        tz = timezone(timedelta(seconds=offset))
+        d_bar = datetime.fromtimestamp(t_last, tz)
+
+        # 일봉이 아직 안 들어왔으면(장 직후) meta의 장마감 값으로 보정한다.
+        mkt_time = meta.get("regularMarketTime")
+        d_meta = datetime.fromtimestamp(mkt_time, tz) if mkt_time else None
+        if (d_meta and d_meta.date() > d_bar.date()
+                and d_meta.weekday() < 5 and d_meta.hour >= 16
+                and meta.get("regularMarketPrice")):
+            c_last = meta["regularMarketPrice"]
+            c_prev = c_last - (meta.get("fulldayChange")
+                               if meta.get("fulldayChange") is not None
+                               else meta.get("regularMarketChange", 0.0))
+            d_bar = d_meta
+        change = c_last - c_prev
+        pct = change / c_prev * 100 if c_prev else 0.0
+        meta_date = d_bar
         out.append({
             "symbol": symbol,
             "name": name,
@@ -99,7 +112,7 @@ def fetch_indexes():
             "prev": round(c_prev, 2),
             "change": round(change, 2),
             "pct": round(pct, 2),
-            "date": d.strftime("%Y-%m-%d"),
+            "date": d_bar.strftime("%Y-%m-%d"),
         })
     label = ""
     if meta_date:
