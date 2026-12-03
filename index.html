@@ -556,6 +556,9 @@ function highlight(key){
 function cleanForSpeech(t){
   return String(t)
     .replace(/\[[^\]]*\]/g, " ")
+    .replace(/[“”"「」『』]/g, "")
+    .replace(/↓/g, " 하락").replace(/↑/g, " 상승")
+    .replace(/%/g, "퍼센트")
     .replace(/[▶◀▲▼△▽·•|🔴🟢🔵🟡📈📉💰⚡️]/g, " ")
     .replace(/\s+/g, " ")
     .trim();
