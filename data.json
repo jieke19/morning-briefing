@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T06:23:34+09:00",
+  "generated_at": "2026-12-07T06:25:50+09:00",
   "market_date": "2026-12-04",
   "market_label": "12월 4일(금) 뉴욕장 마감",
   "summary": "세 지수 모두 내렸습니다",
@@ -37,28 +37,40 @@
   ],
   "news": [
     {
-      "title": "뉴욕증시, 엔비디아·오픈AI 악재에 동반 하락…나스닥 2.37%↓",
-      "source": "서울경제TV",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5xNWYycTdZVEZBeGVLMXA1alM4VjRmZ3dFUWVKdGx4S1R3Rlc5dW1MVktJRjV5UC02UEFEYjhTWTk0clBKS0h5ZHNfS2ZwVnBZRGRxeEtUaTZ1cHFWZTV1bHczN1o?oc=5",
-      "published": "2026-12-05T02:28:00+00:00"
+      "title": "[뉴욕증시-주간전망] 소문난 올해 마지막 FOMC와 미래 가늠자 CPI",
+      "source": "연합인포맥스",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1Eb2Fja1pvQ1ltUW1Ca3MtckVJM0FJM0V1QVFhS0lHLWwyMVlIQTRaNDJRQUZKaWpDb2NZZDZmaUVMRmhvbFhROXFiMmhYVFA1dDVac2ZuZXBYeWxXaWlYbUJhR3BsdThQNzNmajgxSG0?oc=5",
+      "published": "2026-12-06T00:00:02+00:00"
+    },
+    {
+      "title": "뉴욕증시 연말 변동성 확대…브로드컴 실적·미국 연준 금리 결정에 쏠린 눈",
+      "source": "제민일보",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5Del8zZ3JjdmVFQUlyb21oMUloZloyb0d6MjdDWVA4SWd2VGJwalJyWTVZcU5KelVzcUxBcWF0TEM3Zi1QTmN1NUxuZDh2NXQtQTY5TGhNVV8xWmVyVy1LT3ZwZVpvQQ?oc=5",
+      "published": "2026-12-05T22:07:37+00:00"
+    },
+    {
+      "title": "오늘부터 뉴욕증시 하루 23시간 거래…오전 10~11시만 휴장",
+      "source": "뉴스1",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBfbEx3Rk04bTlNcnBPS04zS3YwbnNkUy1GVk9GWG5COE9NdHNpTWxncE40X0IzbUhCMllRY3RLOGlSWU1TODhnYlVPQ1FOQ3lDeUY4ZGtyTnc?oc=5",
+      "published": "2026-12-06T20:31:03+00:00"
     }
   ],
   "videos": [
     {
-      "id": "HxWxJTdomPo",
-      "title": "엇박자 타면 큰일 난다? 지금 증시에서 가장 중요한 투자 판단 | 윤지호 경제평론가 [주말인터뷰]",
+      "id": "UMAonWj9kR8",
+      "title": "엔비디아·오픈AI 악재 속 뉴욕증시 하락 마감...반도체·코인 줄줄이 '급락'_26.12.07 | 여도은, 박명석, 성상현 [월스트리트 모닝브리핑]",
       "channel": "삼프로TV",
-      "url": "https://www.youtube.com/watch?v=HxWxJTdomPo",
-      "thumb": "https://i.ytimg.com/vi/HxWxJTdomPo/mqdefault.jpg",
-      "published": "2026-12-05T02:00:24+00:00"
+      "url": "https://www.youtube.com/watch?v=UMAonWj9kR8",
+      "thumb": "https://i.ytimg.com/vi/UMAonWj9kR8/mqdefault.jpg",
+      "published": "2026-12-06T20:23:57+00:00"
     },
     {
-      "id": "X6vwVvXT59I",
-      "title": "eBay Bets on Gen Z and the Resale Market",
+      "id": "YxFwkUw7pmo",
+      "title": "Wall Street Moves to 23-Hour Trading",
       "channel": "Bloomberg Television",
-      "url": "https://www.youtube.com/watch?v=X6vwVvXT59I",
-      "thumb": "https://i.ytimg.com/vi/X6vwVvXT59I/mqdefault.jpg",
-      "published": "2026-12-05T15:48:46+00:00"
+      "url": "https://www.youtube.com/watch?v=YxFwkUw7pmo",
+      "thumb": "https://i.ytimg.com/vi/YxFwkUw7pmo/mqdefault.jpg",
+      "published": "2026-12-06T15:48:03+00:00"
     }
   ],
   "sources": {
