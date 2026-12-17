@@ -1,76 +1,76 @@
 {
-  "generated_at": "2026-12-17T06:24:29+09:00",
-  "market_date": "2026-12-16",
-  "market_label": "12월 16일(수) 뉴욕장 마감",
+  "generated_at": "2026-12-18T06:23:04+09:00",
+  "market_date": "2026-12-17",
+  "market_label": "12월 17일(목) 뉴욕장 마감",
   "summary": "세 지수 모두 올랐습니다",
   "indexes": [
     {
       "symbol": "^GSPC",
       "name": "S&P 500",
       "short": "S&P500",
-      "close": 6974.08,
-      "prev": 6893.46,
-      "change": 80.62,
-      "pct": 1.17,
-      "date": "2026-12-16"
+      "close": 7196.6,
+      "prev": 6974.08,
+      "change": 222.52,
+      "pct": 3.19,
+      "date": "2026-12-17"
     },
     {
       "symbol": "^IXIC",
       "name": "나스닥",
       "short": "나스닥",
-      "close": 23448.5,
-      "prev": 23106.43,
-      "change": 342.07,
-      "pct": 1.48,
-      "date": "2026-12-16"
+      "close": 24420.18,
+      "prev": 23448.5,
+      "change": 971.68,
+      "pct": 4.14,
+      "date": "2026-12-17"
     },
     {
       "symbol": "^DJI",
       "name": "다우존스",
       "short": "다우",
-      "close": 47916.42,
-      "prev": 47713.51,
-      "change": 202.91,
-      "pct": 0.43,
-      "date": "2026-12-16"
+      "close": 48973.79,
+      "prev": 47916.42,
+      "change": 1057.37,
+      "pct": 2.21,
+      "date": "2026-12-17"
     }
   ],
   "news": [
     {
-      "title": "[속보]뉴욕증시 하락…연준 추가 금리인상·AI 투자 부담에 다우 1.2%↓",
-      "source": "뉴스1",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1NTHZVdEdYbDB6VnYyaHJnWHNZb0JZWnJOUFpvNm9iUkJiY1BaTTNyTnlmYlcxLVF4Z0pHNWNSQnM0clo0Q0tWNFItUUFGSThnUXNURlY3N25qUWlTaHpkRDJRdi1NaEU?oc=5",
-      "published": "2026-12-15T21:00:49+00:00"
+      "title": "마이크론 실적발표 앞두고…나스닥 4%, 엔비디아 11%·AMD 10% 급등세 [월가 업&다운]",
+      "source": "한국경제",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1zb2V1Ny11c3NWT0EydjI3eVpyTlFiSHk1MVNvYVJ4VEVwcGxZbm1qTm40YjVPekdDMUpLVmRoWG1rdkE1aVJQY0U2eURadDdHYjNHc1E5NEVoQQ?oc=5",
+      "published": "2026-12-17T20:15:23+00:00"
     },
     {
-      "title": "뉴욕증시, AI 반도체주 강세에 일제히 상승…나스닥 1.5%↑",
-      "source": "연합뉴스",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5fQzVFMEFxV2pzZzFXRlpEY3NuVDhBX29XQk5FdG4zVnE1QUYzc1VKVmxEMnNpVXVBVjZJSmF3cnJxMHM5MTd4Sm0wcDFYZ3llelBSYzJZS3pSOWfSAWBBVV95cUxNQkhUNTFxY1RPaTkyYVFsSy1VZmhBT3JNQ2s3RG5mVU9ab0V4ekpNYnF6VERNMkliZ3p1N1hiV3JPMFBfcmU5X2ZsU2V2TUo1ZmRuNkdraThuaEpvb2lSVzI?oc=5",
-      "published": "2026-12-16T21:13:43+00:00"
+      "title": "[뉴스프레소] 뉴욕증시, 반도체의 귀환에 상승…이제 관건은 '마이크론 실적'",
+      "source": "MTN 머니투데이방송",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE52LXBzUGhRcThNdjJ5RG96Rm80eWxQaWRiaW9oTE01Z0c0RVJzRGtfTmpuN1kyYjk2eTdvalJPOXNUemlQVkttdGU2elU2Mk1QSWkyU3ZnTGRCVHlXWUxr?oc=5",
+      "published": "2026-12-17T03:36:30+00:00"
     },
     {
-      "title": "[뉴욕증시] 엔비디아 두 달 만에 반토막…다우·나스닥, 올해 상승분 반납",
-      "source": "연합인포맥스",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBmWURhMVFEamZGeE1oa3ZiYWZRYUhsbEU2RGY0eGRjRG9LN3p2dDlTS2JOY3VkR0ltVXZ3X2lraFA5YTFzdXF1cTZxX1hSb2hwN2E0UUlaVndQT1VHQThTLTFJb2ZwamRSTm1pS2VmX3g?oc=5",
-      "published": "2026-12-15T21:23:48+00:00"
+      "title": "뉴욕증시, AI 반도체주 반등에 3대 지수 상승…나스닥 1.48%↑",
+      "source": "서울경제TV",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1Wb0xHMndmcEtFdWRrZU4wUkpZSVdFLVZucGtwUnpFSmtTNjVHeFpGd2luenpvVERLOHc0QkJScHZIUU1IYlNqU1JvUkc1bnJxa19XbTJLcFlXenQ4dklMTm9OTXk?oc=5",
+      "published": "2026-12-16T23:48:05+00:00"
     }
   ],
   "videos": [
     {
-      "id": "t_Zojwd4AW8",
-      "title": "2018년·2022년 나스닥 바닥의 공통점…미국 2년물 금리와 연준 기준금리의 수렴, 코스피에도 기회 올까?ㅣ명민준, 박가영, 송재경 [주린이 구조대]",
+      "id": "OB-SViTryRo",
+      "title": "AI·반도체주 동반 급등 속 뉴욕증시 이틀째 랠리...마이크론 실적 발표_26.12.18 | 여도은, 박명석, 이선엽 [월스트리트 모닝브리핑]",
       "channel": "삼프로TV",
-      "url": "https://www.youtube.com/watch?v=t_Zojwd4AW8",
-      "thumb": "https://i.ytimg.com/vi/t_Zojwd4AW8/mqdefault.jpg",
-      "published": "2026-12-16T11:00:03+00:00"
+      "url": "https://www.youtube.com/watch?v=OB-SViTryRo",
+      "thumb": "https://i.ytimg.com/vi/OB-SViTryRo/mqdefault.jpg",
+      "published": "2026-12-17T20:22:52+00:00"
     },
     {
-      "id": "9YrivDUe2Ls",
-      "title": "It's Not a Great Time to Bring Companies to Market, Says Barclays' Turturici",
-      "channel": "Bloomberg Television",
-      "url": "https://www.youtube.com/watch?v=9YrivDUe2Ls",
-      "thumb": "https://i.ytimg.com/vi/9YrivDUe2Ls/mqdefault.jpg",
-      "published": "2026-12-16T20:26:24+00:00"
+      "id": "vpyVMsJHwec",
+      "title": "Is Nvidia dead money for a while? | Market Hang",
+      "channel": "Yahoo Finance",
+      "url": "https://www.youtube.com/watch?v=vpyVMsJHwec",
+      "thumb": "https://i.ytimg.com/vi/vpyVMsJHwec/mqdefault.jpg",
+      "published": "2026-12-17T20:35:52+00:00"
     }
   ],
   "sources": {
