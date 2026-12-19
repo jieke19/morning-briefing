@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T06:21:42+09:00",
+  "generated_at": "2026-12-20T06:22:29+09:00",
   "market_date": "2026-12-18",
   "market_label": "12월 18일(금) 뉴욕장 마감",
   "summary": "세 지수 모두 올랐습니다",
@@ -37,33 +37,25 @@
   ],
   "news": [
     {
-      "title": "'반도체 랠리' 뉴욕증시 급등‥마이크론 실적 '최대'",
-      "source": "MBC 뉴스",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1VVGNsMEJxOGp1dlZHa3R6RUZZSDBUOUlXVUJLOHEtNEhkOWRYS0pSeW5sRmhEWS1IU1Y0dzFad0VTQU5ublNFcFlUTDdJQk9wN0NTX0NweUpsMnhwX2hxWUhpUWJQQ3o2SUl4b0s0WmhGYXVXY3FKSGU4NNIBe0FVX3lxTFBWZ3p4eTAxUC1ZRTA5Z09SYzBtUXMwTFFwVFZsWWI0LV9yWVpiTGwwekVRQ2tvLVZ4TVdkel82M00tdE1zejJRRHo2VTlBNUFUczRKUUlIODFSUjkteUM1Wm1UbEg2aW1lcG9KczM5aDR3eTY5V20ydDhmVQ?oc=5",
-      "published": "2026-12-17T23:39:57+00:00"
-    },
-    {
-      "title": "뉴욕증시, AI 반도체주 급등에 이틀째 랠리…나스닥 4.1%↑(종합)",
+      "title": "뉴욕증시, AI 불안 완화에 사흘째 상승…나스닥 1.9%↑(종합)",
       "source": "연합뉴스",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE84VFdDbVZNRUdhRVRoeDlRNGNMLUw4M185NVZraF8wVWNZbV9ETWlUZFkwOGM1NDVSeURyVXNlNFIxcm8zcGxTak9pRDRELUV6MjJMOV9wUFlOWFHSAWBBVV95cUxPcDEzNjBSUDZDRGE2Rjc5bTRISjAtejd3QkE4dmw0VjFtdmtIekdlRzd5clhWcHF0ZzQ3QjI1dy15dDJ5aEkwY0t1SXZmeEpfY09Nakhja3E3OFFpVWtpNWU?oc=5",
-      "published": "2026-12-17T21:56:12+00:00"
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1MQkxpQ0d2cTAyNC02al9PS2tMcnZma0t0TXd4Rzc5ZU5VNG1ia01uOXByeTZFMlB1c3FSUVlFcXE3c1dnM0RnaWNrWFduc3F0S2tRX1VZMTVyaDTSAWBBVV95cUxOV2d0MFBXbHFXU0t3Z2NfUnpMRnhkTUo2aEpWSHhDRXp1bGNsMFZjei1wYWFVY2gtdUU3WE4ySDBuRVREbEF5X3J0SGhLOGFpVmlMejdnVVljSGRUMTdwLXo?oc=5",
+      "published": "2026-12-18T22:25:09+00:00"
     },
     {
-      "title": "뉴욕 증시 급등했지만…'기대 이하' 마이크론 실적 전망이 발목 잡나 [월가 업&다운]",
-      "source": "한국경제",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE11cGpNWXV3eWZtRWVQamVPME1hWW9nbVVCNWNFMWl6VE9xRDdfYWxDYmJTdGNCMXFEa2dWbzZpdkFRZjJUc3dCMENWYjhYVXVCVGo2UFl3T0J6UQ?oc=5",
-      "published": "2026-12-17T21:30:16+00:00"
+      "title": "미중 반도체 갈등 완화 기대…뉴욕증시 사흘 연속 상승",
+      "source": "서울경제TV",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFByN09qTWs3dmQ4STlpSzNnTmpQVHFMLV9vWE1CTVVYeW1sODVqdmFIMWx3RWNXcVBlRzl6QTFTeU5KcHBuT1dfYlNKUEtBekNQdXJIY1ppX0ZlS2hRaW03QzNWQUI?oc=5",
+      "published": "2026-12-19T02:04:04+00:00"
+    },
+    {
+      "title": "뉴욕증시, 기술주 강세에 사흘째 상승…나스닥 1.9%↑",
+      "source": "매일경제 마켓",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9NeDYxbkVCTzF3TzJBN29MTGptZTFEblU2MHh4eVdKNUljU1hjcDVfSVpmVVlxRWdGZXFSeDdGWkM1Ny00a0hnZFYzZzdfMEFzd2c?oc=5",
+      "published": "2026-12-18T21:14:37+00:00"
     }
   ],
   "videos": [
-    {
-      "id": "OB-SViTryRo",
-      "title": "[26.12.18 오전 방송 전체보기] AI·반도체주 동반 급등 속 뉴욕증시 이틀째 랠리...마이크론 실적 발표",
-      "channel": "삼프로TV",
-      "url": "https://www.youtube.com/watch?v=OB-SViTryRo",
-      "thumb": "https://i.ytimg.com/vi/OB-SViTryRo/mqdefault.jpg",
-      "published": "2026-12-18T03:18:59+00:00"
-    },
     {
       "id": "zBSRH-h4AQ8",
       "title": "What Wall Street Is Watching Before the Holidays | Market Hang",
@@ -71,6 +63,14 @@
       "url": "https://www.youtube.com/watch?v=zBSRH-h4AQ8",
       "thumb": "https://i.ytimg.com/vi/zBSRH-h4AQ8/mqdefault.jpg",
       "published": "2026-12-18T20:12:57+00:00"
+    },
+    {
+      "id": "ebYPQbmrP6E",
+      "title": "The Big Problem With the US Housing Market",
+      "channel": "Bloomberg Television",
+      "url": "https://www.youtube.com/watch?v=ebYPQbmrP6E",
+      "thumb": "https://i.ytimg.com/vi/ebYPQbmrP6E/mqdefault.jpg",
+      "published": "2026-12-19T10:15:04+00:00"
     }
   ],
   "sources": {
