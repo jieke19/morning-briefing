@@ -1,76 +1,76 @@
 {
-  "generated_at": "2026-12-23T06:23:30+09:00",
-  "market_date": "2026-12-22",
-  "market_label": "12월 22일(화) 뉴욕장 마감",
-  "summary": "세 지수 모두 내렸습니다",
+  "generated_at": "2026-12-24T06:24:30+09:00",
+  "market_date": "2026-12-23",
+  "market_label": "12월 23일(수) 뉴욕장 마감",
+  "summary": "세 지수 모두 올랐습니다",
   "indexes": [
     {
       "symbol": "^GSPC",
       "name": "S&P 500",
       "short": "S&P500",
-      "close": 7318.07,
+      "close": 7378.44,
       "prev": 7349.16,
-      "change": -31.09,
-      "pct": -0.42,
-      "date": "2026-12-22"
+      "change": 29.28,
+      "pct": 0.4,
+      "date": "2026-12-23"
     },
     {
       "symbol": "^IXIC",
       "name": "나스닥",
       "short": "나스닥",
-      "close": 24745.98,
+      "close": 25028.96,
       "prev": 25017.28,
-      "change": -271.3,
-      "pct": -1.08,
-      "date": "2026-12-22"
+      "change": 11.68,
+      "pct": 0.05,
+      "date": "2026-12-23"
     },
     {
       "symbol": "^DJI",
       "name": "다우존스",
       "short": "다우",
-      "close": 49781.23,
+      "close": 50106.46,
       "prev": 49799.83,
-      "change": -18.6,
-      "pct": -0.04,
-      "date": "2026-12-22"
+      "change": 306.63,
+      "pct": 0.62,
+      "date": "2026-12-23"
     }
   ],
   "news": [
     {
-      "title": "[뉴욕증시-1보] 美 반도체 규제 속 엔비디아 신용 강등…필리 4.6% 급락",
-      "source": "연합인포맥스",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5CR3JCRGlMQnpDVWNZN3RtMGJkUEdkQjlqRHRkZmpBRmlQamZaR3hvdFpjWklxQlJEWXhMNHlZc2kyalpQSkp6WGN4S182c282bmx6VHlpU1FsbC1WYWNYUHhGQ2pFa0lTbkpydG1DTDA?oc=5",
-      "published": "2026-12-22T21:07:11+00:00"
+      "title": "뉴욕증시, 반도체통제법·엔비디아 강등에 하락…나스닥 1.1%↓(종합)",
+      "source": "연합뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBoZ2pwVTh5MHVVZGF1dVJpWUtWd09XcFYxV1Z0WkVLN0J6cExqdkJzVW1ra1VQSFV3YTVtdkxuOTVGZjhVc0dFSXAzZlNEUkRqSVp3TDlIWVlUa2vSAWBBVV95cUxQMGdvY09IVkFKdkhMMlZQTlktNFpyVHc3M0ZVbTY2alB6YXpwc1d5aDNIcWFaRkRZQUJNaTRBMFVMa2tCNHBwbHhuRHhONldKUzVzR0x3cXl1TVJweHJKcl8?oc=5",
+      "published": "2026-12-22T22:10:07+00:00"
     },
     {
-      "title": "[속보] 뉴욕증시, 반도체 수출 규제에 일제히 하락…나스닥 1%↓",
-      "source": "SBS Biz",
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5oWXBsZzBySGgyLXR6anpJZy14cVV6WGlqdmZGU2pUV1Y2NXZCVVR3b2Z1ZTNWR3lnb1FOcVVzZjZOVGt4S2U1VGJ5dXpLN2I0dUFv0gFYQVVfeXFMTzJ1aG9jSUpSTG93NzNjOE5PUkNmSElyU0Znd1hlN2FseGdxN2RUa3BKMm92YVVyb1hqX05GVm1PN3VfemNtUW9vb2tsek51dlBTY1Z5TjBMVA?oc=5",
-      "published": "2026-12-22T21:05:00+00:00"
+      "title": "[속보]뉴욕증시 일제히 상승 마감…다우 5만 돌파·나스닥 1.1% ↑",
+      "source": "아시아경제",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE95TmJxOW5kcnlHandZeHQtZHhMVFlCeFpzM096WVR6UkR0RGp1RFlxUXdpeE1xVjRxNDFQcVIyNmpFY3JBN2t1RXpaT3NFazV6eE5IQXhTQnhaUVF4RTUxbg?oc=5",
+      "published": "2026-12-23T21:09:57+00:00"
     },
     {
-      "title": "[속보] 뉴욕증시 나흘 랠리 끝…반도체 수출 규제에 나스닥 1.1% 하락",
-      "source": "뉴스1",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1yWHFQNlM0TFVJbC1uOVJnMy1kc0h2cnV6enVYTldBTzF4V2pfa01oMkdmeWpBdmI0RUNRX1laVjcyekt1T0pJWWI2dTRibTBvNXpmVTZYVmtEeUhfVUhCY0Y5MWJwdW8?oc=5",
-      "published": "2026-12-22T21:03:07+00:00"
+      "title": "[뉴스프레소] 뉴욕증시, 반도체 수출 규제에 일제히 하락…엔비디아 강등 쇼크",
+      "source": "머니투데이",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9CUUhUSHFJRG43ZmVBa1pQMEgtVzFSNjY0cnNmbXZDaUk2dS1BZmw0WWJTcVlxYUFIZk4wcnRJeGkwZ2g4VmpNQ3VyMDFINHVjcG5FUXBKanZiZk9KZHAzSEFCUXNmTjdY0gFuQVVfeXFMTThRbzdhZFpJaUtuRkVXZkJ5YVdyb1E5MmdMTy02T0dLZzRYVTBQRmhFbUIxQ0hiMlRjNDI3TklkVERCS0Zra2pFRUhBaVZNSFE3TWRlbGZHWWhhbGxsZE9kRVZCVTZFNTlFNU15WlE?oc=5",
+      "published": "2026-12-23T02:38:58+00:00"
     }
   ],
   "videos": [
     {
       "id": "T002yUnTLos",
-      "title": "대중 AI칩 수출통제법 통과에 뉴욕증시 상승랠리 멈춤...S&P, 엔비디아 신용등급 강등_26.12.23 | 여도은, 박명석, 김효진 [월스트리트 모닝브리핑]",
+      "title": "[26.12.23 오전 방송 전체보기] 대중 AI칩 수출통제법 통과에 뉴욕증시 상승랠리 멈춤...S&P, 엔비디아 신용등급 강등",
       "channel": "삼프로TV",
       "url": "https://www.youtube.com/watch?v=T002yUnTLos",
       "thumb": "https://i.ytimg.com/vi/T002yUnTLos/mqdefault.jpg",
-      "published": "2026-12-22T20:30:36+00:00"
+      "published": "2026-12-23T04:19:19+00:00"
     },
     {
-      "id": "nb6ZPXSXMA4",
-      "title": "?? 누가 미국의 동맹인건가요?",
-      "channel": "슈카월드",
-      "url": "https://www.youtube.com/watch?v=nb6ZPXSXMA4",
-      "thumb": "https://i.ytimg.com/vi/nb6ZPXSXMA4/mqdefault.jpg",
-      "published": "2026-12-22T09:50:05+00:00"
+      "id": "iQtaB5G0HUk",
+      "title": "Wall Street Weighs Fed Rate Outlook",
+      "channel": "Bloomberg Television",
+      "url": "https://www.youtube.com/watch?v=iQtaB5G0HUk",
+      "thumb": "https://i.ytimg.com/vi/iQtaB5G0HUk/mqdefault.jpg",
+      "published": "2026-12-23T20:55:08+00:00"
     }
   ],
   "sources": {
