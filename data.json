@@ -1,76 +1,76 @@
 {
-  "generated_at": "2026-12-24T06:24:30+09:00",
-  "market_date": "2026-12-23",
-  "market_label": "12월 23일(수) 뉴욕장 마감",
+  "generated_at": "2026-12-25T06:28:51+09:00",
+  "market_date": "2026-12-24",
+  "market_label": "12월 24일(목) 뉴욕장 마감",
   "summary": "세 지수 모두 올랐습니다",
   "indexes": [
     {
       "symbol": "^GSPC",
       "name": "S&P 500",
       "short": "S&P500",
-      "close": 7378.44,
-      "prev": 7349.16,
-      "change": 29.28,
-      "pct": 0.4,
-      "date": "2026-12-23"
+      "close": 7430.93,
+      "prev": 7378.44,
+      "change": 52.49,
+      "pct": 0.71,
+      "date": "2026-12-24"
     },
     {
       "symbol": "^IXIC",
       "name": "나스닥",
       "short": "나스닥",
-      "close": 25028.96,
-      "prev": 25017.28,
-      "change": 11.68,
-      "pct": 0.05,
-      "date": "2026-12-23"
+      "close": 25187.15,
+      "prev": 25028.96,
+      "change": 158.19,
+      "pct": 0.63,
+      "date": "2026-12-24"
     },
     {
       "symbol": "^DJI",
       "name": "다우존스",
       "short": "다우",
-      "close": 50106.46,
-      "prev": 49799.83,
-      "change": 306.63,
-      "pct": 0.62,
-      "date": "2026-12-23"
+      "close": 50539.15,
+      "prev": 50106.46,
+      "change": 432.69,
+      "pct": 0.86,
+      "date": "2026-12-24"
     }
   ],
   "news": [
     {
-      "title": "뉴욕증시, 반도체통제법·엔비디아 강등에 하락…나스닥 1.1%↓(종합)",
-      "source": "연합뉴스",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBoZ2pwVTh5MHVVZGF1dVJpWUtWd09XcFYxV1Z0WkVLN0J6cExqdkJzVW1ra1VQSFV3YTVtdkxuOTVGZjhVc0dFSXAzZlNEUkRqSVp3TDlIWVlUa2vSAWBBVV95cUxQMGdvY09IVkFKdkhMMlZQTlktNFpyVHc3M0ZVbTY2alB6YXpwc1d5aDNIcWFaRkRZQUJNaTRBMFVMa2tCNHBwbHhuRHhONldKUzVzR0x3cXl1TVJweHJKcl8?oc=5",
-      "published": "2026-12-22T22:10:07+00:00"
+      "title": "미·중 무역 휴전 연장에 반도체주 반등…나스닥 1.14%↑ [뉴욕증시 브리핑]",
+      "source": "한국경제",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5iNHJhcExlNjg4N2plMjcyVVh4TmxwTFpnZHhGY0ozSm1xLWlqZVpxUHFSNU5OYWs3S3FidEd2VXJLb2RxQi1JTXZHQWUyaWc3bTEtZmw2OTlsQQ?oc=5",
+      "published": "2026-12-23T22:15:37+00:00"
     },
     {
-      "title": "[속보]뉴욕증시 일제히 상승 마감…다우 5만 돌파·나스닥 1.1% ↑",
-      "source": "아시아경제",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE95TmJxOW5kcnlHandZeHQtZHhMVFlCeFpzM096WVR6UkR0RGp1RFlxUXdpeE1xVjRxNDFQcVIyNmpFY3JBN2t1RXpaT3NFazV6eE5IQXhTQnhaUVF4RTUxbg?oc=5",
-      "published": "2026-12-23T21:09:57+00:00"
+      "title": "뉴욕증시 ‘산타랠리’ 펼쳤지만...반도체는 ‘불안’[데일리국제금융]",
+      "source": "서울경제",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9LVllINV9ucEM2eUdSUS1TUzU1WHFmY2JsREc1QjRxMFZ3UXQ5cjZEaTVaUTdMNzBWbWptQ2x1al9HU3N3SFFoUjk5c2NMNlN0eGfSAVNBVV95cUxORjdkUkxvZXV5clFqVXVnei02eGVOeWNpQ2lfMS1kenJXUVVLR2VGR1hGcGJua0RfUkdjM2YzT3E5SWVUWUtRZEJnWG13a28zd0tNRQ?oc=5",
+      "published": "2026-12-24T19:30:50+00:00"
     },
     {
-      "title": "[뉴스프레소] 뉴욕증시, 반도체 수출 규제에 일제히 하락…엔비디아 강등 쇼크",
-      "source": "머니투데이",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9CUUhUSHFJRG43ZmVBa1pQMEgtVzFSNjY0cnNmbXZDaUk2dS1BZmw0WWJTcVlxYUFIZk4wcnRJeGkwZ2g4VmpNQ3VyMDFINHVjcG5FUXBKanZiZk9KZHAzSEFCUXNmTjdY0gFuQVVfeXFMTThRbzdhZFpJaUtuRkVXZkJ5YVdyb1E5MmdMTy02T0dLZzRYVTBQRmhFbUIxQ0hiMlRjNDI3TklkVERCS0Zra2pFRUhBaVZNSFE3TWRlbGZHWWhhbGxsZE9kRVZCVTZFNTlFNU15WlE?oc=5",
-      "published": "2026-12-23T02:38:58+00:00"
+      "title": "[뉴욕증시] 반도체 빼고 산타 랠리…3대 지수 이틀째 동반 강세",
+      "source": "연합인포맥스",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1Mbk1hQlQ1YzNtQzM4YjNUeEVEN2tkc0s5UE9nSDdseDNta0YwRkl1S3R5QnprS1VKZm5CV3VVeVdYMEdQNEdHNGg5eWkySGpZT1l6NnNzZHowRWstbHJjNjN4X1o3WnRyOWlJMExZNVI?oc=5",
+      "published": "2026-12-24T18:43:12+00:00"
     }
   ],
   "videos": [
     {
-      "id": "T002yUnTLos",
-      "title": "[26.12.23 오전 방송 전체보기] 대중 AI칩 수출통제법 통과에 뉴욕증시 상승랠리 멈춤...S&P, 엔비디아 신용등급 강등",
+      "id": "d1NJIs_VY5M",
+      "title": "미국 금리 인상, 어떤 신호가 나오면 멈출까? | 이선엽 AFW파트너스 대표 [더블업]",
       "channel": "삼프로TV",
-      "url": "https://www.youtube.com/watch?v=T002yUnTLos",
-      "thumb": "https://i.ytimg.com/vi/T002yUnTLos/mqdefault.jpg",
-      "published": "2026-12-23T04:19:19+00:00"
+      "url": "https://www.youtube.com/watch?v=d1NJIs_VY5M",
+      "thumb": "https://i.ytimg.com/vi/d1NJIs_VY5M/mqdefault.jpg",
+      "published": "2026-12-24T09:28:17+00:00"
     },
     {
-      "id": "iQtaB5G0HUk",
-      "title": "Wall Street Weighs Fed Rate Outlook",
+      "id": "I1YJ8jM4Ma0",
+      "title": "Stocks Aren't Egregiously Overvalued: Market Analysis",
       "channel": "Bloomberg Television",
-      "url": "https://www.youtube.com/watch?v=iQtaB5G0HUk",
-      "thumb": "https://i.ytimg.com/vi/iQtaB5G0HUk/mqdefault.jpg",
-      "published": "2026-12-23T20:55:08+00:00"
+      "url": "https://www.youtube.com/watch?v=I1YJ8jM4Ma0",
+      "thumb": "https://i.ytimg.com/vi/I1YJ8jM4Ma0/mqdefault.jpg",
+      "published": "2026-12-24T08:27:01+00:00"
     }
   ],
   "sources": {
