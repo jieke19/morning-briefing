@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T06:28:51+09:00",
+  "generated_at": "2026-12-26T06:25:18+09:00",
   "market_date": "2026-12-24",
   "market_label": "12월 24일(목) 뉴욕장 마감",
   "summary": "세 지수 모두 올랐습니다",
@@ -37,16 +37,16 @@
   ],
   "news": [
     {
-      "title": "미·중 무역 휴전 연장에 반도체주 반등…나스닥 1.14%↑ [뉴욕증시 브리핑]",
-      "source": "한국경제",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5iNHJhcExlNjg4N2plMjcyVVh4TmxwTFpnZHhGY0ozSm1xLWlqZVpxUHFSNU5OYWs3S3FidEd2VXJLb2RxQi1JTXZHQWUyaWc3bTEtZmw2OTlsQQ?oc=5",
-      "published": "2026-12-23T22:15:37+00:00"
+      "title": "뉴욕증시, 일제히 상승 마감‥반도체주 상승폭 반납",
+      "source": "MBC 뉴스",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9Qekl3MDd4cnZvZ0ctVnE5SlVRa01wNmk3Q2NreXJiTEFYcHEtZ0pSeHhndVRpTEN3SUdvOXQ5RTlENVlGeEZwcXdaeXFyMkpQTVpTQl9ySFhHZ1NUR2VZT0hiWWUtVk0zdnVsTnNvblZIQzJ3c2fSAXZBVV95cUxNZ2stSEpRa2RSQld5ZFp4UlZPN1BJOU03WDRBd3c2YWc1VUN3d3pndXhOQ3gxeU93WkdNYjBQMkV1OHpERjhISmdtYlJJN1lOSjAyTGxqVGxlb2VXQlV1MXlJM2w3NkhwM0pmRFpWS1NxQ3A2blFR?oc=5",
+      "published": "2026-12-24T22:31:19+00:00"
     },
     {
-      "title": "뉴욕증시 ‘산타랠리’ 펼쳤지만...반도체는 ‘불안’[데일리국제금융]",
-      "source": "서울경제",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9LVllINV9ucEM2eUdSUS1TUzU1WHFmY2JsREc1QjRxMFZ3UXQ5cjZEaTVaUTdMNzBWbWptQ2x1al9HU3N3SFFoUjk5c2NMNlN0eGfSAVNBVV95cUxORjdkUkxvZXV5clFqVXVnei02eGVOeWNpQ2lfMS1kenJXUVVLR2VGR1hGcGJua0RfUkdjM2YzT3E5SWVUWUtRZEJnWG13a28zd0tNRQ?oc=5",
-      "published": "2026-12-24T19:30:50+00:00"
+      "title": "'산타랠리' 기대감 커진 美 증시…반도체주는 나홀로 약세 [뉴욕증시 브리핑]",
+      "source": "한국경제",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9seTJrYXdmMEhWQUstLW81LW1yWWRrUVJZdXB5c0RFbzM0NW9jd0VHVnk3ZTJldmZxeFROM01RX0g3dnBEZGJkc3RVc0tOTTFLZk05enFnbkFJUQ?oc=5",
+      "published": "2026-12-24T22:22:53+00:00"
     },
     {
       "title": "[뉴욕증시] 반도체 빼고 산타 랠리…3대 지수 이틀째 동반 강세",
@@ -57,20 +57,20 @@
   ],
   "videos": [
     {
-      "id": "d1NJIs_VY5M",
-      "title": "미국 금리 인상, 어떤 신호가 나오면 멈출까? | 이선엽 AFW파트너스 대표 [더블업]",
-      "channel": "삼프로TV",
-      "url": "https://www.youtube.com/watch?v=d1NJIs_VY5M",
-      "thumb": "https://i.ytimg.com/vi/d1NJIs_VY5M/mqdefault.jpg",
-      "published": "2026-12-24T09:28:17+00:00"
+      "id": "gv04_aSCzGs",
+      "title": "Stocks edge higher following US-China trade truce extension",
+      "channel": "Bloomberg Television",
+      "url": "https://www.youtube.com/watch?v=gv04_aSCzGs",
+      "thumb": "https://i.ytimg.com/vi/gv04_aSCzGs/mqdefault.jpg",
+      "published": "2026-12-24T16:12:28+00:00"
     },
     {
-      "id": "I1YJ8jM4Ma0",
-      "title": "Stocks Aren't Egregiously Overvalued: Market Analysis",
-      "channel": "Bloomberg Television",
-      "url": "https://www.youtube.com/watch?v=I1YJ8jM4Ma0",
-      "thumb": "https://i.ytimg.com/vi/I1YJ8jM4Ma0/mqdefault.jpg",
-      "published": "2026-12-24T08:27:01+00:00"
+      "id": "pccDsR82Ta0",
+      "title": "Stocks Rally Into Christmas as Dow Tops 50,000 and Nvidia Rebounds",
+      "channel": "Yahoo Finance",
+      "url": "https://www.youtube.com/watch?v=pccDsR82Ta0",
+      "thumb": "https://i.ytimg.com/vi/pccDsR82Ta0/mqdefault.jpg",
+      "published": "2026-12-24T19:03:17+00:00"
     }
   ],
   "sources": {
